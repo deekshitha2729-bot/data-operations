@@ -13,9 +13,9 @@ index_name = "it_assets_inventory"
 # --- LOAD CSV ---
 try:
     df = pd.read_csv("it_asset_inventory_cleaned.csv")
-    print(f"📘 Loaded {len(df)} rows from CSV.")
+    print(f"Loaded {len(df)} rows from CSV.")
 except Exception as e:
-    print("❌ Error loading CSV:", e)
+    print("Error loading CSV:", e)
     exit()
 
 # --- CONVERT TO LIST OF DICTS ---
@@ -25,16 +25,16 @@ records = df.to_dict(orient="records")
 try:
     actions = [{"_index": index_name, "_source": record} for record in records]
     helpers.bulk(client, actions)
-    print("✅ Data indexed successfully!")
+    print("Data indexed successfully!")
 except Exception as e:
-    print("❌ Error during indexing:", e)
+    print("Error during indexing:", e)
     exit()
 
 # --- VERIFY DATA ---
 try:
     res = client.search(index=index_name, query={"match_all": {}}, size=5)
-    print("🔍 Sample indexed documents:")
+    print("Sample indexed documents:")
     for hit in res["hits"]["hits"]:
         print(hit["_source"])
 except Exception as e:
-    print("❌ Error during search:", e)
+    print("Error during search:", e)
